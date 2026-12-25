@@ -1,0 +1,24 @@
+[project]
+name = "streaming-pipe"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Quavo-davo", email = "340275255+Quavo-davo@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "connect>=0.2",
+    "pandas>=3.1.2",
+    "psycopg2-binary>=2.9.13",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.1.10",
+    "websocket-client>=1.9.2",
+]
+
+[project.scripts]
+streaming-pipe = "streaming_pipe:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
