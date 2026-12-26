@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Chart</title>
+</head>
+<body>
+  <h1>My Chart!</h1>
+<div id="chart" style="height: 500px"></div>
+<link rel="icon" href="data:,">
+<script src="https://unpkg.com/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+let series;
+let lastBegin = null;
+
+async function load() {
+  const res = await fetch("/points");
+  const candles = await res.json();
+  if (candles.length === 0) {
+    console.log("no data yet");
+    return;
+  }
+
+  const chart = LightweightCharts.createChart(document.getElementById("chart"), {
+    width: 900,
+    height: 500,
+  });
+
+  const data = candles.map(c => ({
+    time: Math.floor(new Date(c.interval_begin).getTime() / 1000),
+    open: c.open,
+    high: c.high,
+    low: c.low,
+    close: c.close,
+  }));
+
+  series = chart.addSeries(LightweightCharts.CandlestickSeries, {});
+  series.setData(data);
+
+  lastBegin = candles[candles.length - 1].interval_begin;
+  setInterval(poll, 2000);
+}
+
+async function poll() {
+  const res = await fetch(`/points?since=${encodeURIComponent(lastBegin)}`);
+  const updates = await res.json();
+  for (const c of updates) {
+    series.update({
+      time: Math.floor(new Date(c.interval_begin).getTime() / 1000),
+      open: c.open,
+      high: c.high,
+      low: c.low,
+      close: c.close,
+    });
+    lastBegin = c.interval_begin;
+  }
+}
+
+load();
+</script>
+</body>
+</html>

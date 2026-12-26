@@ -1,6 +1,7 @@
 import psycopg2
 import os 
 from dotenv import load_dotenv
+from psycopg2.extras import RealDictCursor
 load_dotenv()
 
 def get_conn():
@@ -45,3 +46,16 @@ def upsert_candles(conn,candles):
     """, rows)
     conn.commit()
     cur.close()
+
+
+def fetch_since(conn, since, symbol, interval_min):
+    sql = """
+        SELECT symbol, open, high, low, close, volume, vwap,
+               trade_count, interval_begin, interval_min
+        FROM crypto_data
+        WHERE symbol = %s AND interval_min = %s AND interval_begin >= %s
+        ORDER BY interval_begin
+    """
+    with conn.cursor(cursor_factory=RealDictCursor) as cur:
+        cur.execute(sql, (symbol, interval_min, since))
+        return cur.fetchall()
