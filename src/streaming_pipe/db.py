@@ -33,3 +33,15 @@ def init_db(conn):
     cur.execute("TRUNCATE TABLE crypto_data")
     conn.commit()
     cur.close()
+
+def upsert_candles(conn,candles):
+    cur = conn.cursor()
+    rows = list(candles.itertuples(index=False, name=None))
+
+    cur.executemany(""" INSERT INTO crypto_data (symbol, open,high,low,close,volume,vwap,trade_count,interval_begin,interval_min) 
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    ON CONFLICT(symbol,interval_min,interval_begin)
+    DO UPDATE SET open = EXCLUDED.open, high = EXCLUDED.high, low = EXCLUDED.low, close = EXCLUDED.close, volume = EXCLUDED.volume, vwap = EXCLUDED.vwap, trade_count = EXCLUDED.trade_count
+    """, rows)
+    conn.commit()
+    cur.close()
