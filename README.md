@@ -8,7 +8,7 @@ A crypto charting app that takes data from a Kraken endpoint, stores it in Postg
 - **Store:** the data is saved in PostgreSQL, running in Docker.
 - **Display:** an HTML and JavaScript frontend shows 1-minute candlesticks.
 
-![1-minute candlestick chart](docs/snaphot)
+![1-minute candlestick chart](https://github.com/Quavo-davo/Charting-Platform/blob/main/snapshot.png?raw=true)
 
 *This screenshot is a snapshot. I was struggling to get it working like a real streaming chart.*
 
