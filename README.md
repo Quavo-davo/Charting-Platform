@@ -22,7 +22,7 @@ Kraken  ->  Python  ->  PostgreSQL (Docker)  ->  HTML/JS candlestick chart
 - PostgreSQL in Docker
 - HTML and JavaScript
 
-Data engineering highlights
+## Data engineering
 
 Streaming ingestion from an external API — the collector continuously polls Kraken and handles the raw payload shape returned by the exchange.
 
