@@ -21,6 +21,23 @@ Kraken  ->  Python  ->  PostgreSQL (Docker)  ->  HTML/JS candlestick chart
 - Python
 - PostgreSQL in Docker
 - HTML and JavaScript
+
+##Data engineering highlights
+
+    Streaming ingestion from an external API — the collector continuously polls Kraken and handles the raw payload shape returned by the exchange.
+
+    Time-series storage in PostgreSQL — trades are persisted with timestamps and normalized fields suitable for downstream aggregation.
+
+    1-minute OHLCV candlestick aggregation — raw trade data is bucketed into 1-minute open/high/low/close/volume candles, the standard representation for financial time series.
+
+    Containerized database — PostgreSQL runs via docker compose, so the storage layer is reproducible and isolated from the host machine.
+
+    Separation of concerns — collector, database layer, and web server are split into distinct modules (collector.py, db.py, web.py) so each stage of the pipeline can be run and tested independently.
+
+    Reproducible environment — dependencies are pinned with uv.lock and pyproject.toml.
+
+    Incremental development with spike scripts — scripts/spike_feed.py and scripts/test_db.py were used to validate the Kraken feed and database writes before wiring them into the main pipeline.
+    
 ## Project structure
 
 ```
